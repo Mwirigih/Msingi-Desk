@@ -1,0 +1,12 @@
+{
+  "name": "msingi-desk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Msingi Desk: daily crypto market brief for the Msingi Telegram community, powered by the SoSoValue API.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "selftest": "node scripts/selftest.mjs && node scripts/wiretest.mjs",
+    "preview": "node --env-file=.env scripts/preview.mjs"
+  }
+}
