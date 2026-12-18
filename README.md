@@ -1,5 +1,4 @@
-# Msingi Desk (Week 1)
-
+# Msingi Desk (Daily Brief)
 Posts a daily market brief to the Msingi Telegram group at 08:00 Nairobi time:
 risk read, BTC/ETH/SOL ETF flows, a watchlist (SOL, HYPE, ZEC: price, 24h move, newest story),
 macro events in the next 48h, top 3 stories.
@@ -7,15 +6,11 @@ Data from the SoSoValue API. Runs on Vercel, no database needed yet.
 
 ## Setup
 
-1. **Telegram bot**: message @BotFather, `/newbot`, copy the token.
+1. **Telegram bot**.
 2. Add the bot to your Msingi group (make it admin if it is a channel).
-3. **Chat id**: send any message in the group, then open
-   `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `chat.id`
-   (groups look like `-100xxxxxxxxxx`).
-4. Push this folder to a new GitHub repo, import it in Vercel.
-5. In Vercel > Settings > Environment Variables add:
-   `SOSOVALUE_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `CRON_SECRET`
-   (and optionally `SODEX_URL`, `SODEX_BUTTON_TEXT`). Redeploy.
+3. **Chat id**.
+4. Build the code
+5. Deploy.
 
 ## Test
 
