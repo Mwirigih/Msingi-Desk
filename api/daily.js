@@ -20,11 +20,16 @@ export default async function handler(req, res) {
   if (!authorised) return res.status(401).json({ error: 'unauthorised' });
 
   try {
-    const { text, failures } = await buildBrief();
+    const { text, failures, watch } = await buildBrief();
 
     if (req.query?.dry === '1') {
       res.setHeader('content-type', 'text/plain; charset=utf-8');
-      return res.status(200).send(text + (failures.length ? `\n\n[source errors]\n${failures.join('\n')}` : ''));
+      let out = text + (failures.length ? `\n\n[source errors]\n${failures.join('\n')}` : '');
+      // &raw=1 also prints the raw price snapshots (no secrets) so field formats can be checked.
+      if (req.query?.raw === '1') {
+        out += `\n\n[raw snapshots]\n${JSON.stringify(watch.map((w) => ({ symbol: w.symbol, snap: w.snap })), null, 2)}`;
+      }
+      return res.status(200).send(out);
     }
 
     await sendMessage(text, {
